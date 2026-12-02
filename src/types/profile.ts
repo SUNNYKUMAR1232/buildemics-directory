@@ -153,6 +153,7 @@ export function slugifyName(input: string): string {
  */
 export function getAppBaseUrl(): string {
   const envUrl =
+    process.env.APP_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "");
   return (envUrl || "http://localhost:3000").replace(/\/+$/, "");
