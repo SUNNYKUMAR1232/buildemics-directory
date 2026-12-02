@@ -1,4 +1,4 @@
-import { type ZodType } from "zod";
+import { type ZodType, type ZodTypeDef } from "zod";
 
 const DEFAULT_TIMEOUT_MS = 20_000;
 const DEFAULT_GEMINI_MODEL = "gemini-2.0-flash";
@@ -11,7 +11,7 @@ export type PipelineExecutionMode = "llm" | "heuristic-fallback";
 export interface CallStructuredJsonLlmOptions<T> {
   systemPrompt: string;
   userPrompt: string;
-  schema: ZodType<T>;
+  schema: ZodType<T, ZodTypeDef, unknown>;
   fallback: () => T | Promise<T>;
   timeoutMs?: number;
 }
@@ -51,7 +51,10 @@ function extractJsonText(raw: string): string {
   return trimmed;
 }
 
-function parseAndValidateJson<T>(rawText: string, schema: ZodType<T>): T {
+function parseAndValidateJson<T>(
+  rawText: string,
+  schema: ZodType<T, ZodTypeDef, unknown>
+): T {
   const cleaned = extractJsonText(rawText);
   const parsed: unknown = JSON.parse(cleaned);
   const validated = schema.safeParse(parsed);
