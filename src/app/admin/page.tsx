@@ -79,7 +79,7 @@ async function toggleResearcherBadgeAction(formData: FormData): Promise<void> {
 
   revalidatePath("/");
   revalidatePath("/admin");
-  revalidatePath(`/researchers/${updated.slug}`);
+  revalidatePath(`/students/${updated.slug}`);
 }
 
 /**
@@ -111,7 +111,7 @@ async function updateMentorTopicAction(formData: FormData): Promise<void> {
 
   revalidatePath("/");
   revalidatePath("/admin");
-  revalidatePath(`/researchers/${updated.slug}`);
+  revalidatePath(`/students/${updated.slug}`);
 }
 
 function matchesSearchAndFilter(
@@ -486,7 +486,7 @@ export default async function AdminPage({
                         {student.email ? <span>{student.email}</span> : null}
                         {isPubliclyVisible ? (
                           <Link
-                            href={`/researchers/${student.slug}`}
+                            href={`/students/${student.slug}`}
                             className="inline-flex items-center gap-1 font-medium text-spark hover:text-deep hover:underline"
                           >
                             View profile

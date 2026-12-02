@@ -121,7 +121,7 @@ export async function PATCH(req: NextRequest): Promise<NextResponse> {
 
   revalidatePath("/");
   revalidatePath("/admin");
-  revalidatePath(`/researchers/${updated.slug}`);
+  revalidatePath(`/students/${updated.slug}`);
 
   return NextResponse.json({ profile: updated });
 }
