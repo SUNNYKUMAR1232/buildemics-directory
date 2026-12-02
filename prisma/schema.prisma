@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum ArtifactType {
+  RESUME_PDF
+  PROJECT_LINK
+  PROJECT_FILE
+  PROJECT_NOTE
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  name         String
+  passwordHash String
+  role         UserRole        @default(STUDENT)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  profile      StudentProfile?
+}
+
+model StudentProfile {
+  id                   String             @id @default(cuid())
+  userId               String             @unique
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug                 String             @unique
+  name                 String
+  email                String?
+  school               String?
+  grade                String?
+  headline             String             @default("")
+  bio                  String             @default("")
+  skills               Json               @default("[]")
+  subjects             Json               @default("[]")
+  projects             Json               @default("[]")
+  links                Json               @default("[]")
+  privacySettings      Json               @default("{\"hideSchool\":false,\"hideEmail\":true,\"hideGrade\":false}")
+  isPublic             Boolean            @default(false)
+  isPublished          Boolean            @default(false)
+  isFeaturedResearcher Boolean            @default(false)
+  researchMentorTopic  String?
+  rawSourceText        String             @default("")
+  embeddingVector      Json?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  artifacts            UploadedArtifact[]
+
+  @@index([isPublic, isPublished, isFeaturedResearcher])
+  @@index([slug])
+}
+
+model UploadedArtifact {
+  id            String         @id @default(cuid())
+  profileId     String
+  profile       StudentProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  type          ArtifactType
+  title         String
+  sourceUrl     String?
+  extractedText String         @default("")
+  createdAt     DateTime       @default(now())
+
+  @@index([profileId])
+}

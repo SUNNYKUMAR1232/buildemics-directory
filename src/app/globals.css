@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-spark: #5C1FD0;
+  --brand-deep: #2F1AA3;
+  --brand-lilac: #BA8CEE;
+  --brand-ink: #252829;
+  --brand-chalk: #F1F5F6;
+  --brand-lavender: #F4F2FF;
+}
+
+html,
+body {
+  background-color: var(--brand-chalk);
+  color: var(--brand-ink);
+  font-family: var(--font-inter), Inter, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer utilities {
+  .brand-gradient {
+    background: linear-gradient(135deg, #BA8CEE 0%, #5C1FD0 55%, #2F1AA3 100%);
+  }
+
+  .brand-card {
+    @apply rounded-2xl border border-[#E3DFF5] bg-white shadow-sm transition-all duration-200;
+  }
+
+  .brand-card-lavender {
+    @apply rounded-2xl border border-[#DDD5FA] bg-lavender shadow-sm;
+  }
+}
