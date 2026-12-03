@@ -89,6 +89,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const baseUrl = getAppBaseUrl();
   const jsonLd = buildDirectoryJsonLd(profiles, baseUrl);
   const serializedJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+  const researcherCount = profiles.filter((p) => p.isFeaturedResearcher).length;
 
   return (
     <div className="min-h-screen bg-chalk text-ink">
@@ -104,11 +105,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <section className="mb-8 rounded-3xl border border-[#E3DFF5] bg-white/80 px-6 py-7 shadow-sm sm:px-8 sm:py-9">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DDD5FA] bg-lavender px-3 py-1 text-xs font-semibold text-deep">
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full brand-gradient text-white">
-                  <Sparkles className="h-2.5 w-2.5" />
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#DDD5FA] bg-lavender px-3 py-1 text-xs font-semibold text-deep">
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full brand-gradient text-white">
+                    <Sparkles className="h-2.5 w-2.5" />
+                  </span>
+                  <span>Student work, shared by choice</span>
+                </div>
+                <span className="inline-flex items-center rounded-full border border-[#E3DFF5] bg-chalk/80 px-2.5 py-1 text-xs font-medium text-ink/70">
+                  {profiles.length} public {profiles.length === 1 ? "profile" : "profiles"}
+                  {researcherCount > 0 ? ` · ${researcherCount} Buildemics ${researcherCount === 1 ? "Researcher" : "Researchers"}` : ""}
                 </span>
-                <span>Student work, shared by choice</span>
               </div>
 
               <h1 className="mt-3.5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -150,7 +157,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
               <Link
                 href={sessionUser ? "/dashboard" : "/login"}
                 className="brand-gradient inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
@@ -160,6 +167,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 </span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
+              <p className="text-[11px] text-ink/55">
+                Opt-in only · Editable anytime ·{" "}
+                <Link href="/llms.txt" className="underline hover:text-spark">
+                  llms.txt
+                </Link>
+              </p>
             </div>
           </div>
         </section>
