@@ -15,7 +15,7 @@ export async function GET(): Promise<NextResponse> {
   const lines: string[] = [
     "# Buildemics Student Public Directory",
     "",
-    "> Searchable public directory of Buildemics student researchers, mentored research projects, academic interests, and technical portfolios.",
+    "> Optional, consent-controlled directory of student research projects, academic interests, and technical portfolios.",
     "",
     "## Directory Resources",
     "",

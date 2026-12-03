@@ -16,11 +16,11 @@ export const metadata: Metadata = {
     template: "%s | Buildemics Student Directory",
   },
   description:
-    "Public, searchable directory of Buildemics student researchers and builders — showcasing real research projects, technical skills, and verified Buildemics alumni.",
+    "An optional, consent-controlled directory where students can share research projects, skills, and work from their Buildemics journey.",
   openGraph: {
     title: "Buildemics Student Directory",
     description:
-      "Discover school student researchers, PhD-mentored projects, and technical portfolios on Buildemics.",
+      "Discover student profiles and the research, projects, and skills students choose to share on Buildemics.",
     type: "website",
   },
 };

@@ -878,7 +878,7 @@ export function ProfileStudioClient({
             checked={isPublic}
             disabled={consentSaving}
             label="Show my profile in the Buildemics public directory."
-            description="Private by default. Only profiles with both this consent switch enabled and status set to Published are indexed publicly or included in search."
+            description="Optional and private by default—separate from joining a Buildemics programme. If you opt in and publish, your profile can be viewed and shared publicly and may appear in search engines and AI search. Turn this off any time to remove it from the Buildemics directory; external search indexes may take time to refresh."
             onChange={handleConsentToggle}
           />
           {consentSaving ? (

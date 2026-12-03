@@ -39,7 +39,7 @@ function buildDirectoryJsonLd(
     "@type": "CollectionPage",
     name: "Buildemics Student Public Directory",
     description:
-      "Public, consented directory of Buildemics student researchers and builders — showcasing real research projects, technical skills, and verified Buildemics alumni.",
+      "An optional, consent-controlled directory where students can share research projects, skills, and work from their Buildemics journey.",
     url: `${baseUrl}/`,
     mainEntity: {
       "@type": "ItemList",
@@ -108,7 +108,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 <span className="inline-flex h-4 w-4 items-center justify-center rounded-full brand-gradient text-white">
                   <Sparkles className="h-2.5 w-2.5" />
                 </span>
-                <span>Buildemics Verified Student Talent</span>
+                <span>Student work, shared by choice</span>
               </div>
 
               <h1 className="mt-3.5 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -116,12 +116,13 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               </h1>
 
               <p className="mt-2.5 text-sm leading-relaxed text-ink/75 sm:text-base">
-                Explore consented portfolios from school student researchers,
-                PhD-mentored{" "}
+                An optional way for students to share the research, projects,
+                and skills they choose from their Buildemics journey. Browse
+                student-created profiles, including{" "}
                 <span className="font-semibold text-deep">
                   Buildemics Researchers
                 </span>
-                , and hands-on technical builders.
+                {" "}recognized for mentored research.
               </p>
 
               {/* Quick semantic query chips */}
@@ -155,7 +156,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
                 className="brand-gradient inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
               >
                 <span>
-                  {sessionUser ? "Manage My Profile" : "Publish Your Profile"}
+                  {sessionUser ? "Manage My Profile" : "Create an Optional Profile"}
                 </span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
